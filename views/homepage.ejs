@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To-Do App</h1>
+            <div class="welcome">
+                <h3>Welcome to the app</h3>
+            </div>
+        </header>
+        
+        <div class="tasks-container">
+            <% if(tasks && tasks.length > 0) { %>
+                <ol style="list-style: none;">
+                <% for(task of tasks) { %>
+                    <% if(task) { %>
+                    <li class="task-item">
+                        <div class="task-header">
+                            <span class="task-username"><%=task.username%></span>
+                            <a href="http://localhost:8080/task/view/<%=task.username%>" class="btn btn-view">View Tasks</a>
+                        </div>
+                        <div class="task-content">
+                            <span><%= task.task %></span>
+                            <div class="task-actions">
+                                <a href="http://localhost:8080/task/<%=task.id%>" class="btn btn-edit">Edit</a>
+                                <form action="http://localhost:8080/task/<%=task.id%>?_method=delete" method="post">
+                                    <button type="submit" class="btn btn-delete">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                    <% } %>
+                <% } %>
+                </ol>
+            <% } else { %>
+                <div class="empty-state">
+                    <p>No tasks found. Add your first task to get started!</p>
+                </div>
+            <% } %>
+            
+            <a href="http://localhost:8080/task/new" class="add-task-btn" style="text-decoration: none;">Add New Task</a>
+        </div>
+    </div>
+</body>
+</html>
